@@ -13,4 +13,4 @@ static Node * find_node(Node * t, string key);
 static Node * left_most(Node * t);
 static Node * delete_node(Node * t, string key);
 static int compute_height(Node * t);
-BSTree();
+BSTree::BSTree():BST("BSTree"){}
