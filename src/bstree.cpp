@@ -1,19 +1,19 @@
 #include "bstree.h"
 #include "bst.h"
 
-void insert(const string & key);
-bool find(const string & key) const;
-void remove(const string & key);
+void BSTree::insert(const string & key);
+bool BSTree::find(const string & key) const;
+void BSTree::remove(const string & key);
 bool BSTree::is_empty() {
     return count == 0;
 }
-int get_height()const {
+int BSTree::get_height()const {
     //call compute height hekper func
     int height = compute_height(root);
     return height;
 }
-static Node * insert_node(Node * t, string key);
-static Node * find_node(Node * t, string key);
+Node * BSTree::insert_node(Node * t, string key);
+Node * BSTree::find_node(Node * t, string key);
 Node * left_most(Node * t){
     //loop thru until left isnt nbullptr then retunr that 
     Node* curr_node = t;
@@ -25,8 +25,9 @@ Node * left_most(Node * t){
     }
     return curr_node;
 }
-static Node * delete_node(Node * t, string key);
-static int compute_height(Node * t){
+Node * BSTree::delete_node(Node * t, string key);
+
+int BSTree::compute_height(Node * t){
     //look thru recursively
     //base case is if its nullprt return 1
     if(t==nullptr){
