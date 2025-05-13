@@ -2,8 +2,12 @@
 #include "bst.h"
 
 void BSTree::insert(const string & key);
-bool BSTree::find(const string & key) const;
+bool BSTree::find(const string & key) const{
+    Node* find = find_node(root, key);
+    return find != nullptr;
+}
 void BSTree::remove(const string & key);
+
 bool BSTree::is_empty() {
     return count == 0;
 }
@@ -13,7 +17,23 @@ int BSTree::get_height()const {
     return height;
 }
 Node * BSTree::insert_node(Node * t, string key);
-Node * BSTree::find_node(Node * t, string key);
+Node * BSTree::find_node(Node * t, string key){
+    //recur func
+    if(t==nullptr){//sad path
+        return nullptr;
+    }
+    if(t->key == key){//happy pathr
+        return t;
+    }
+    else if(t->key > key){
+        return find_node(t->left, key);
+    }
+    else if(t->key <key){
+        return find_node(t->right, key);
+    }
+    return nullptr;
+}
+
 Node * left_most(Node * t){
     //loop thru until left isnt nbullptr then retunr that 
     Node* curr_node = t;
