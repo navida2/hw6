@@ -1,7 +1,11 @@
 #include "bstree.h"
 #include "bst.h"
 
-void BSTree::insert(const string & key);
+void BSTree::insert(const string & key){
+    //vall insert_node
+    count+=1;
+    root=insert_node(root, key);
+}
 bool BSTree::find(const string & key) const{
     Node* find = find_node(root, key);
     return find != nullptr;
@@ -17,6 +21,8 @@ int BSTree::get_height()const {
     return height;
 }
 Node * BSTree::insert_node(Node * t, string key);
+    //per ed do NOT use recursive since a sorted one will be super long etc
+
 Node * BSTree::find_node(Node * t, string key){
     //recur func
     if(t==nullptr){//sad path
