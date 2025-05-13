@@ -1,8 +1,12 @@
     AVLTree::AVLTree(): BST("AVL Tree"){}
 
     void AVLTree::insert(const string & key);
-    bool AVLTree::find(const string & key) const;
+    bool AVLTree::find(const string & key) const{
+    Node* find = find_node(root, key);
+    return find != nullptr;
+    }
     void AVLTree::remove(const string & key);
+
     bool AVLTree::is_empty() const{
         return count ==0;
     }
