@@ -29,6 +29,14 @@ static Node * delete_node(Node * t, string key);
 static int compute_height(Node * t){
     //look thru recursively
     //base case is if its nullprt return 1
-    
+    if(t==nullptr){
+        return 0; //base case
+    }
+    int left_tree = compute_height(t->left);
+    int right_tree = compute_height(t->right); 
+    if (left_tree>right_tree){
+        return left_tree+1;
+    }
+    return right_tree+1;
 }
 BSTree::BSTree():BST("BSTree"){}
