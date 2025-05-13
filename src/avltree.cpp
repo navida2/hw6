@@ -33,8 +33,24 @@ void AVLTree::set_height(Node * node){
         }
         node->height = right_tree_height+1;
     }
-Node * AVLTree::right_rotate(Node * y);
-Node * AVLTree::left_rotate(Node * x);
+Node * AVLTree::right_rotate(Node * y){
+    //literallt the same but opposite of left rotate
+}
+Node * AVLTree::left_rotate(Node * x){
+    //bascially get the root right and make it the new root
+    Node* new_root = x->right;
+    Node* temp_sub_left  = new_root->left;
+    //old root is now the left side thingy
+    //look ar ur goodnotes chart thing u made to make it clearer
+    new_root->left = x;
+    x->right = temp; // the old root is now the left subroot thingy and the right-left subroot is not the right child of the old root
+    //js update the hieghts
+    set_height(y);
+    set_height(x);
+    
+    return new_root;
+
+}
 
 Node * AVLTree::rebalance(Node * t){
     //klefsatd gave perm to reuse this funtion
