@@ -15,7 +15,7 @@ void BSTree::remove(const string & key){
     count -= 1;
 }
 
-bool BSTree::is_empty() {
+bool BSTree::is_empty()const {
     return count == 0;
 }
 int BSTree::get_height()const {
@@ -35,7 +35,7 @@ Node * BSTree::insert_node(Node * t, string key){
             if(temp_node->right==nullptr){
                 //check if the right node is null if it is then insert it there
                 Node* to_insert = new Node(key);
-                temp_node->right =to_insert
+                temp_node->right =to_insert;
                 break;
             }
             else{
@@ -74,7 +74,7 @@ Node * BSTree::find_node(Node * t, string key){
     return nullptr;
 }
 
-Node * left_most(Node * t){
+Node * BSTree::left_most(Node * t){
     //loop thru until left isnt nbullptr then retunr that 
     Node* curr_node = t;
     for(;curr_node!=nullptr;){
