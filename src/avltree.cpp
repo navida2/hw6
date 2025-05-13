@@ -1,0 +1,15 @@
+    AVLTree();
+    void insert(const string & key);
+    bool find(const string & key) const;
+    void remove(const string & key);
+    bool is_empty() const;
+    int get_height() const;
+    int get_height(Node * node);
+    int get_balance(Node * node);
+    void set_height(Node * node);
+    Node * right_rotate(Node * y);
+    Node * left_rotate(Node * x);
+    Node * rebalance(Node * t);
+    Node * insert_node(Node * t, string key);
+    Node * find_node(Node * t, string key);
+    Node * delete_node(Node * t, string key);
