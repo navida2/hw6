@@ -31,7 +31,25 @@ void AVLTree::set_height(Node * node){
     }
 Node * AVLTree::right_rotate(Node * y);
 Node * AVLTree::left_rotate(Node * x);
-Node * AVLTree::rebalance(Node * t);
+Node * AVLTree::rebalance(Node * t){
+    //klefsatd gave perm to reuse this funtion
+    set_height(t);
+    int balance = get_balance(t);
+    if (balance>1){
+        if(get_balance(t->left)<0){
+            t->left = left_rotate(t->left);
+
+        }
+        return right_rotate(t);
+    }
+    else if(balance<-1){
+        if(get_balance(t->right)>0){
+            t->right=right_rotate(t->right);
+        }
+        return left_rotate(t);
+    }
+    return t;
+}
 Node * AVLTree::insert_node(Node * t, string key);
 
 Node * AVLTree::find_node(Node * t, string key){
