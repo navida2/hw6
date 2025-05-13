@@ -86,16 +86,35 @@ Node * left_most(Node * t){
     return curr_node;
 }
 Node * BSTree::delete_node(Node * t, string key){
+
     //case 1 : lead node this is a node with no children
     if(t->left == nullptr && t->right==nullptr){
         delete t;
         return nullptr;
     }
     //case two single child replace node with the child
-    if((t->left ==nullptr && t->right !=nullptr)||(t->left!=nullptr &&t->==nullptr)){
-        
+    if(t->left ==nullptr && t->right !=nullptr){
+        //return the child
+        Node* child_replace = t->right;
+        delete t;
+        return child_replace;
+    }
+    else if((t->left!=nullptr && t->==nullptr)){
+        Node* child_replace = t->left;
+        delete t;
+        return child_replace;
     }
     //case three two children
+    else{
+        //find succ
+        Node* left_most_node = left_most(t);
+        string tmp1=  t->key;
+        t->key = left_most_node->key;
+        left_most_node = tmp1
+
+        t->right = delete_node(t->right, key);
+
+    }
 }
 
 int BSTree::compute_height(Node * t){
