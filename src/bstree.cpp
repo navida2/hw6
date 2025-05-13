@@ -8,17 +8,27 @@ bool BSTree::is_empty() {
     return count == 0;
 }
 int get_height()const {
-   
     //call compute height hekper func
     int height = compute_height(root);
     return height;
 }
 static Node * insert_node(Node * t, string key);
 static Node * find_node(Node * t, string key);
-static Node * left_most(Node * t);
+Node * left_most(Node * t){
+    //loop thru until left isnt nbullptr then retunr that 
+    Node* curr_node = t;
+    for(;curr_node!=nullptr;){
+        if(curr_node->left == nullptr){
+            break;
+        }
+        curr_node = curr_node->left;
+    }
+    return curr_node;
+}
 static Node * delete_node(Node * t, string key);
 static int compute_height(Node * t){
     //look thru recursively
     //base case is if its nullprt return 1
+    
 }
 BSTree::BSTree():BST("BSTree"){}
