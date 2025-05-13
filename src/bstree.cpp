@@ -10,7 +10,10 @@ bool BSTree::find(const string & key) const{
     Node* find = find_node(root, key);
     return find != nullptr;
 }
-void BSTree::remove(const string & key);
+void BSTree::remove(const string & key){
+    root = delete_node(root, key);
+    count -= 1;
+}
 
 bool BSTree::is_empty() {
     return count == 0;
@@ -20,9 +23,40 @@ int BSTree::get_height()const {
     int height = compute_height(root);
     return height;
 }
-Node * BSTree::insert_node(Node * t, string key);
+Node * BSTree::insert_node(Node * t, string key){
     //per ed do NOT use recursive since a sorted one will be super long etc
-
+    if (t==nullptr){
+        //if root is null then insert it att root
+        return new Node(key);
+    }
+    Node* temp_node = t;
+    for(;temp_node->key!=key;){
+        if(key>temp_node->key){
+            if(temp_node->right==nullptr){
+                //check if the right node is null if it is then insert it there
+                Node* to_insert = new Node(key);
+                temp_node->right =to_insert
+                break;
+            }
+            else{
+                temp_node=temp_node->right;
+            }
+        }
+        else if(key<temp_node->key){
+            if(temp_node->left==nullptr){
+                //check if the left node is null if it is then inser it there
+                Node* to_insert = new Node(key);
+                temp_node->left =to_insert;
+                break;
+            }
+            else{
+                temp_node=temp_node->left;
+            }
+        }
+    
+    }
+    return t;
+}
 Node * BSTree::find_node(Node * t, string key){
     //recur func
     if(t==nullptr){//sad path
