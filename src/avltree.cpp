@@ -1,6 +1,10 @@
 AVLTree::AVLTree(): BST("AVL Tree"){}
 
-void AVLTree::insert(const string & key);
+void AVLTree::insert(const string & key){
+    //vall insert_node
+    count+=1;
+    root=insert_node(root, key);
+}
 
 bool AVLTree::find(const string & key) const{
     Node* find = find_node(root, key);
@@ -31,6 +35,7 @@ void AVLTree::set_height(Node * node){
     }
 Node * AVLTree::right_rotate(Node * y);
 Node * AVLTree::left_rotate(Node * x);
+
 Node * AVLTree::rebalance(Node * t){
     //klefsatd gave perm to reuse this funtion
     set_height(t);
