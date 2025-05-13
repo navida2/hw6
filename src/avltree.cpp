@@ -12,8 +12,18 @@
     int AVLTree::get_height(Node * node){
         return node->height;
     }
-    int AVLTree::get_balance(Node * node);
-    void AVLTree::set_height(Node * node);
+    int AVLTree::get_balance(Node * node){
+        int balance_fact = get_height(node->left) - get_height(node->right);
+        retrun balance_fact;
+    }
+    void AVLTree::set_height(Node * node){
+        int left_tree_height = get_height(node->left);
+        int right_tree_height = get_height(node->right);
+        if (left_tree_height>right_tree_height){
+            node->height = left_tree_height+1;
+        }
+        node->height = right_tree_height+1;
+    }
     Node * AVLTree::right_rotate(Node * y);
     Node * AVLTree::left_rotate(Node * x);
     Node * AVLTree::rebalance(Node * t);
