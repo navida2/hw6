@@ -2,6 +2,8 @@
 #define BST_H
 
 #include <iostream>
+#include <stack>
+#include <string>
 using namespace std;
 
 // constexpr int NWORDS = 45;
@@ -53,6 +55,44 @@ struct BST
     virtual ~BST(); // must delete any Nodes in the tree pointed to by root
     BST(const BST & L) = delete;
     BST& operator =(const BST & L) = delete;
+
+    struct Iterator{
+        //TA and ed said to use stack to make it easy
+        stack<Node*> srh;
+        Iterator(Node* root){
+            put_on_stack(root);
+        }
+        void put_on_stack(Node* t){
+            for(;t!=nullprt){
+                srh.push(t);
+                t=t->left
+            }
+        }
+        
+        Iterator operator++(int){
+            Iterator old_one = *this;
+            ++(*this);
+            return temp;
+        }
+        Iterator& operator++(){
+            Node* top = srh.top();
+            srh.pop();
+            if(current->right !=nullptr){
+                put_on_stack(top->right);
+            }
+            return *this
+        }
+        string operator*(){
+            return srh.top()->key;
+        }
+        bool operator==(const Iterator& other)const{
+            return srh.top()==other.srh.top();
+        }
+        bool operator!=(const Iterator& other)const{
+            return !(*this==other);
+        }
+    };
+    
 };
 
 ostream & operator << (ostream & out, BST & L);
