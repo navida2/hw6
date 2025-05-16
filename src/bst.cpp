@@ -1,11 +1,21 @@
 #include "bst.h"
 #include "avltree.h"
-#include "Timer.h"
+#include "timer.h"
 #include "bstree.h"
 #include <iostream>
 #include <fstream>
 
-static void pre_order_print(ostream & out, Node * t){
+void delete_entire_tree(Node* t){
+    if(t== nullptr){
+        return;
+    }
+    delete_entire_tree(t->right);
+    delete_entire_tree(t->left);
+    delete t;
+    return;
+}
+BST::~BST(){ delete_entire_tree(root);}
+void BST::pre_order_print(ostream & out, Node * t){
     if(t==nullptr){
         return;
     }
@@ -14,12 +24,13 @@ static void pre_order_print(ostream & out, Node * t){
     pre_order_print(out,t->right);
     
 }
-static void in_order_print(ostream & out, Node * t){
-    for (auto e: *this){
-        out<<e<<' ';
-    }
+void BST::in_order_print(ostream & out, Node * t){
+    if (t == nullptr) return;
+    in_order_print(out, t->left);
+    out << t->key << ' ';
+    in_order_print(out, t->right);
 }
-static void post_order_print(ostream & out, Node * t){
+void BST::post_order_print(ostream & out, Node * t){
     if(t==nullptr){
         return;
     }
@@ -87,9 +98,10 @@ void measure_BST(string file_name, BST & L){
             error(L.name, "is not empty");
         }
     }
+}
 void measure_BSTs(string input_file){
     BSTree bsttreee;
-    AVLtree avltreee;
+    AVLTree avltreee;
     measure_BST(input_file, bsttreee);
     measure_BST(input_file,avltreee);
 }

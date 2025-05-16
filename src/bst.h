@@ -20,7 +20,7 @@ struct Node
           value(0), // for map, BST needs both key and value, but ignore for our measurement
           left(new_left), right(new_right),
           height(1)
-    { }
+    {}
 
 };
 
@@ -65,22 +65,22 @@ struct BST
         void put_on_stack(Node* t){
             for(;t!=nullptr;){
                 srh.push(t);
-                t=t->left
+                t=t->left;
             }
         }
         
         Iterator operator++(int){
             Iterator old_one = *this;
             ++(*this);
-            return temp;
+            return old_one;
         }
         Iterator& operator++(){
             Node* top = srh.top();
             srh.pop();
-            if(current->right !=nullptr){
+            if(top->right !=nullptr){
                 put_on_stack(top->right);
             }
-            return *this
+            return *this;
         }
         string operator*(){
             return srh.top()->key;

@@ -86,36 +86,31 @@ Node * BSTree::left_most(Node * t){
     return curr_node;
 }
 Node * BSTree::delete_node(Node * t, string key){
-    if(t==nullptr){
-        return nullptr;
+       if(t==nullptr){
+        return nullptr;}
+    if(key>t->key){
+        t->right = delete_node(t->right,key);//calll on right if its greater
     }
-    //case 1 : lead node this is a node with no children
-    if(t->left == nullptr && t->right==nullptr){
-        delete t;
-        return nullptr;
+    else if(key<t->key){//call on left
+        
+        t->left=delete_node(t->left,key);
     }
-    //case two single child replace node with the child
-    if(t->left ==nullptr && t->right !=nullptr){
-        //return the child
-        Node* child_replace = t->right;
-        delete t;
-        return child_replace;
-    }
-    else if((t->left!=nullptr && t->right==nullptr)){
-        Node* child_replace = t->left;
-        delete t;
-        return child_replace;
-    }
-    //case three two children
     else{
-        //find succ
-        Node* left_most_node = left_most(t->right); //get the new root
-        string tmp1=  left_most_node->key;
-        t->key = left_most_node->key;
+        if(t->left==nullptr){
+            Node* tmp = t->right;
+            delete t;
+            return tmp;
+        }else if(t->left==nullptr) {
+            Node* tmp = left_most(t->right);
+            t->key = tmp->key;
+            t->right = delete_node(t->right,tmp->key);
 
-        t->right = delete_node(t->right, tmp1);
-
-    }
+        }
+        else if(t->right==nullptr){
+            Node* tmp = t->left;
+            delete t;
+            return tmp;
+        }
     return t;
 }
 
