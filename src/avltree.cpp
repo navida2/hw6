@@ -87,12 +87,13 @@ Node * AVLTree::insert_node(Node * t, string key){//IMPELMETN
         t = new Node(key);
     }//base case
     else if(t->key>key){//the key is less than the node
-        return insert_node(t->left,key);
+        t->left= insert_node(t->left,key);
 
     }
     else if(t->key<key){
-        return insert_node(t->right,key);
+        t->right= insert_node(t->right,key);
     }
+    t = rebalance(t);
     return t;
 }
 
@@ -115,3 +116,35 @@ Node * AVLTree::find_node(Node * t, string key){
 
 Node * AVLTree::delete_node(Node * t, string key);//REMOVE
 `//recursive rebalance
+    if(t==nullptr){
+        return nullptr;
+    }
+    //case 1 : lead node this is a node with no children
+    if(t->left == nullptr && t->right==nullptr){
+        delete t;
+        return nullptr;
+    }
+    //case two single child replace node with the child
+    if(t->left ==nullptr && t->right !=nullptr){
+        //return the child
+        Node* child_replace = t->right;
+        delete t;
+        return child_replace;
+    }
+    else if((t->left!=nullptr && t->right==nullptr)){
+        Node* child_replace = t->left;
+        delete t;
+        return child_replace;
+    }
+    //case three two children
+    else{
+        //find succ
+        Node* left_most_node = left_most(t->right); //get the new root
+        string tmp1=  left_most_node->key;
+        t->key = left_most_node->key;
+
+        t->right = delete_node(t->right, tmp1);
+
+    }
+    t=rebalance(t);
+    return t;
