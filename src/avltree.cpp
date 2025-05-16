@@ -10,7 +10,7 @@ bool AVLTree::find(const string & key) const{
     Node* find = find_node(root, key);
     return find != nullptr;
     }
-void AVLTree::remove(const string & key);
+void AVLTree::remove(const string & key);//IMPLETMENT
 
 bool AVLTree::is_empty() const{
         return count ==0;
@@ -81,7 +81,20 @@ Node * AVLTree::rebalance(Node * t){
     }
     return t;
 }
-Node * AVLTree::insert_node(Node * t, string key);
+Node * AVLTree::insert_node(Node * t, string key){//IMPELMETN
+//same as insert bst do it recusrively though
+    if(t==nullptr){
+        t = new Node(key);
+    }//base case
+    else if(t->key>key){//the key is less than the node
+        return insert_node(t->left,key);
+
+    }
+    else if(t->key<key){
+        return insert_node(t->right,key);
+    }
+    return t;
+}
 
 Node * AVLTree::find_node(Node * t, string key){
     //recur func
@@ -100,4 +113,5 @@ Node * AVLTree::find_node(Node * t, string key){
     return nullptr;
     }
 
-Node * AVLTree::delete_node(Node * t, string key);
+Node * AVLTree::delete_node(Node * t, string key);//REMOVE
+`//recursive rebalance
