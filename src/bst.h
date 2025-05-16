@@ -63,7 +63,7 @@ struct BST
             put_on_stack(root);
         }
         void put_on_stack(Node* t){
-            for(;t!=nullprt){
+            for(;t!=nullptr;){
                 srh.push(t);
                 t=t->left
             }
@@ -92,6 +92,12 @@ struct BST
             return !(*this==other);
         }
     };
+    Iterator begin(){
+        return Iterator(root);
+    }
+    Iterator end(){
+        return Iterator(nullptr);
+    }
     
 };
 

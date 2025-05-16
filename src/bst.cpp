@@ -5,9 +5,28 @@
 #include <iostream>
 #include <fstream>
 
-static void pre_order_print(ostream & out, Node * t);
-static void in_order_print(ostream & out, Node * t);
-static void post_order_print(ostream & out, Node * t);
+static void pre_order_print(ostream & out, Node * t){
+    if(t==nullptr){
+        return;
+    }
+    out<<t->key<<' ';
+    pre_order_print(out, t->left);
+    pre_order_print(out,t->right);
+    
+}
+static void in_order_print(ostream & out, Node * t){
+    for (auto e: *this){
+        out<<e<<' ';
+    }
+}
+static void post_order_print(ostream & out, Node * t){
+    if(t==nullptr){
+        return;
+    }
+    post_order_print(out, t->left);
+    post_order_print(out,t->right);
+    out<<t->key<<' ';
+}
 
 
 ostream & operator << (ostream & out, BST & L){
