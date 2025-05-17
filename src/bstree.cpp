@@ -18,7 +18,7 @@ int BSTree::compute_height(Node * t){
     //look thru recursively
     //base case is if its nullprt return 0
     if(t==nullptr){
-        return -1; //base case
+        return 0; //base case
     }
     int left_tree = compute_height(t->left);
     int right_tree = compute_height(t->right); 
@@ -112,16 +112,17 @@ Node * BSTree::delete_node(Node * t, string key){
             Node* tmp = t->right;
             delete t;
             return tmp;
-        }else if(t->left==nullptr) {
-            Node* tmp = left_most(t->right);
-            t->key = tmp->key;
-            t->right = delete_node(t->right,tmp->key);
-
         }
         else if(t->right==nullptr){
             Node* tmp = t->left;
             delete t;
             return tmp;
+        }
+        else {
+            Node* tmp = left_most(t->right);
+            t->key = tmp->key;
+            t->right = delete_node(t->right,tmp->key);
+
         }
     
 }   
