@@ -57,6 +57,12 @@ struct Iterator{
             return&(srh.top()->key);
         }
         bool operator==(const Iterator& other)const{
+            if(srh.empty() && other.srh.empty()){
+                return true;
+            }
+            if(srh.empty() || other.srh.empty()){
+                return false;
+            }
             return srh.top()==other.srh.top();
         }
         bool operator!=(const Iterator& other)const{
