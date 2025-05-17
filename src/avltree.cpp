@@ -91,6 +91,7 @@ Node * AVLTree::rebalance(Node * t){
         return left_rotate(t);
     }
     return t;
+
 }
 Node * AVLTree::insert_node(Node * t, string key){//IMPELMETN
 //same as insert bst do it recusrively though
@@ -106,9 +107,9 @@ Node * AVLTree::insert_node(Node * t, string key){//IMPELMETN
     else if(t->key<key){
         t->right= insert_node(t->right,key);
     }
-    else(
+    else{
         return t;
-    )
+    }
     set_height(t);
     
     return rebalance(t);
