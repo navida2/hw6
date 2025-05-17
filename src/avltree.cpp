@@ -95,7 +95,7 @@ Node * AVLTree::rebalance(Node * t){
 Node * AVLTree::insert_node(Node * t, string key){//IMPELMETN
 //same as insert bst do it recusrively though
     if(t==nullptr){
-        count+=1
+        count+=1;
         return new Node(key);
         
     }//base case
