@@ -16,9 +16,9 @@ void BSTree::remove(const string & key){
 }
 int BSTree::compute_height(Node * t){
     //look thru recursively
-    //base case is if its nullprt return 1
+    //base case is if its nullprt return 0
     if(t==nullptr){
-        return 1; //base case
+        return 0; //base case
     }
     int left_tree = compute_height(t->left);
     int right_tree = compute_height(t->right); 
@@ -98,7 +98,7 @@ Node * BSTree::left_most(Node * t){
     return curr_node;
 }
 Node * BSTree::delete_node(Node * t, string key){
-    if(t==nullptr){
+     if(t==nullptr){
         return nullptr;}
     if(key>t->key){
         t->right = delete_node(t->right,key);//calll on right if its greater
@@ -112,20 +112,20 @@ Node * BSTree::delete_node(Node * t, string key){
             Node* tmp = t->right;
             delete t;
             return tmp;
-        }else if(t->left==nullptr) {
-            Node* tmp = left_most(t->right);
-            t->key = tmp->key;
-            t->right = delete_node(t->right,tmp->key);
-
-        }
-        else if(t->right==nullptr){
+        }else if(t->right==nullptr) {
             Node* tmp = t->left;
             delete t;
             return tmp;
+
         }
-    
-}   
-    return t;
+        // work this out using a fraigram
+
+        else{
+            Node* tmp = left_most(t->right);
+            t->key = tmp->key;
+            t->right = delete_node(t->right, tmp->key);
+        }
+    }
 }
 
 
