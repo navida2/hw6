@@ -108,20 +108,24 @@ Node * BSTree::delete_node(Node * t, string key){
         t->left=delete_node(t->left,key);
     }
     else{
-        if(t->left==nullptr){
-            Node* tmp = t->right;
+        //case numero uno NODE HAS ONE OR NO CHILED //refactored to make it better
+        if(t->left==nullptr || t->right ==nullptr){
+            Node* child_node = nullptr;
+            if(t->left==nullptr){
+                child_node = t->right;
+            }
+            else{
+                child_node = t->left;
+            }
             delete t;
-            return tmp;
-        }
-        else if(t->right==nullptr){
-            Node* tmp = t->left;
-            delete t;
-            return tmp;
+            return child_node;
+            
         }
         else {
-            Node* tmp = left_most(t->right);
-            t->key = tmp->key;
-            t->right = delete_node(t->right,tmp->key);
+            //CASE TRES TWO CHIDLERENN
+            Node* successor = left_most(t->right);
+            t->key = successor->key;
+            t->right = delete_node(t->right,successor->key);
 
         }
     
