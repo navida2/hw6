@@ -24,7 +24,7 @@ int AVLTree::get_height() const{
     }
 int AVLTree::get_height(Node * node){
     if(node==nullptr){
-        return 0;
+        return -1;
     }
     else{
         return node->height;
@@ -65,8 +65,9 @@ Node * AVLTree::left_rotate(Node * x){
     new_root->left = x;
     x->right = temp_sub_left; // the old root is now the left subroot thingy and the right-left subroot is not the right child of the old root
     //js update the hieghts
-    set_height(new_root);
     set_height(x);
+    set_height(new_root);
+    
     
     return new_root;
 
