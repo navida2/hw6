@@ -98,7 +98,7 @@ Node * BSTree::left_most(Node * t){
     return curr_node;
 }
 Node * BSTree::delete_node(Node * t, string key){
-     if(t==nullptr){
+    if(t==nullptr){
         return nullptr;}
     if(key>t->key){
         t->right = delete_node(t->right,key);//calll on right if its greater
