@@ -126,7 +126,17 @@ Node * AVLTree::find_node(Node * t, string key){
     }
     return nullptr;
     }
-
+Node * left_most(Node * t){
+    //loop thru until left isnt nbullptr then retunr that 
+    Node* curr_node = t;
+    for(;curr_node!=nullptr;){
+        if(curr_node->left == nullptr){
+            break;
+        }
+        curr_node = curr_node->left;
+    }
+    return curr_node;
+}
 Node * AVLTree::delete_node(Node * t, string key){//REMOVE
 //recursive rebalance
     if(t==nullptr){
