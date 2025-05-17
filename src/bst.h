@@ -53,6 +53,9 @@ struct Iterator{
         string operator*(){
             return srh.top()->key;
         }
+        string* operator->(){
+            return&(srh.top()->key);
+        }
         bool operator==(const Iterator& other)const{
             return srh.top()==other.srh.top();
         }
