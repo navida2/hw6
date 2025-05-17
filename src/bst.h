@@ -26,6 +26,7 @@ struct Node
 struct Iterator{
         //TA and ed said to use stack to make it easy
         stack<Node*> srh;
+        Iterator() :Iterator(nullptr){}
         Iterator(Node* root){
             put_on_stack(root);
         }
