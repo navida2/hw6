@@ -18,7 +18,7 @@ int BSTree::compute_height(Node * t){
     //look thru recursively
     //base case is if its nullprt return 0
     if(t==nullptr){
-        return 0; //base case
+        return -1; //base case
     }
     int left_tree = compute_height(t->left);
     int right_tree = compute_height(t->right); 
