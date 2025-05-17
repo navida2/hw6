@@ -155,21 +155,21 @@ Node * AVLTree::delete_node(Node * t, string key){//REMOVE
     }
     else{
         if(t->left==nullptr){
-            Node* tmp = t->right;
+            Node* child_node = t->right;
             delete t;
-            return tmp;
+            return child_node;
         }else if(t->right==nullptr) {
-            Node* tmp = t->left;
+            Node* child_node = t->left;
             delete t;
-            return tmp;
+            return child_node;
 
         }
         // work this out using a fraigram
-
+    //look at slides again to see the case 2 part
         else{
-            Node* tmp = left_most(t->right);
-            t->key = tmp->key;
-            t->right = delete_node(t->right, tmp->key);
+            Node* successor_node = left_most(t->right);
+            t->key = successor_node->key;
+            t->right = delete_node(t->right, successor_node->key);
         }
     }
     set_height(t);
