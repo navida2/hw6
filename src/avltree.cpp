@@ -24,7 +24,7 @@ int AVLTree::get_height() const{
     }
 int AVLTree::get_height(Node * node){
     if(node==nullptr){
-        return -1;
+        return 0;
     }
     else{
         return node->height;
