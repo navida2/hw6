@@ -23,7 +23,12 @@ int AVLTree::get_height() const{
        return get_height(root);
     }
 int AVLTree::get_height(Node * node){
+    if(node==nullptr){
+        return 0;
+    }
+    else{
         return node->height;
+    }
     }
 int AVLTree::get_balance(Node * node){
         int balance_fact = get_height(node->left) - get_height(node->right);
@@ -35,7 +40,8 @@ void AVLTree::set_height(Node * node){
         if (left_tree_height>right_tree_height){
             node->height = left_tree_height+1;
         }
-        node->height = right_tree_height+1;
+        else{node->height = right_tree_height+1;
+        }
     }
 Node * AVLTree::right_rotate(Node * y){
     //literallt the same but opposite of left rotate
@@ -88,18 +94,19 @@ Node * AVLTree::rebalance(Node * t){
 Node * AVLTree::insert_node(Node * t, string key){//IMPELMETN
 //same as insert bst do it recusrively though
     if(t==nullptr){
-        t = new Node(key);
+        return new Node(key);
+        
     }//base case
-    else if(t->key>key){//the key is less than the node
+    if(t->key>key){//the key is less than the node
         t->left= insert_node(t->left,key);
 
     }
     else if(t->key<key){
         t->right= insert_node(t->right,key);
     }
-    t = rebalance(t);
     set_height(t);
-    return t;
+    
+    return rebalance(t);
 }
 
 Node * AVLTree::find_node(Node * t, string key){
@@ -118,17 +125,7 @@ Node * AVLTree::find_node(Node * t, string key){
     }
     return nullptr;
     }
-Node * left_most(Node * t){
-    //loop thru until left isnt nbullptr then retunr that 
-    Node* curr_node = t;
-    for(;curr_node!=nullptr;){
-        if(curr_node->left == nullptr){
-            break;
-        }
-        curr_node = curr_node->left;
-    }
-    return curr_node;
-}
+
 Node * AVLTree::delete_node(Node * t, string key){//REMOVE
 //recursive rebalance
     if(t==nullptr){
@@ -145,19 +142,22 @@ Node * AVLTree::delete_node(Node * t, string key){//REMOVE
             Node* tmp = t->right;
             delete t;
             return tmp;
-        }else if(t->left==nullptr) {
-            Node* tmp = left_most(t->right);
-            t->key = tmp->key;
-            t->right = delete_node(t->right,tmp->key);
+        }else if(t->right==nullptr) {
+            Node* tmp = t->left;
+            delete t;
+            return tmp;
 
         }
+        
+
         else if(t->right==nullptr){
             Node* tmp = t->left;
             delete t;
             return tmp;
         }
     }
-    t=rebalance(t);
     set_height(t);
-    return t;
+    
+    
+    return rebalance(t);
 }
