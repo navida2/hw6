@@ -1,6 +1,6 @@
 #include "bstree.h"
-#include "bst.h"
 
+BSTree::BSTree():BST("BSTree"){}
 void BSTree::insert(const string & key){
     //vall insert_node
     count+=1;
@@ -14,7 +14,19 @@ void BSTree::remove(const string & key){
     root = delete_node(root, key);
     count -= 1;
 }
-
+int BSTree::compute_height(Node * t){
+    //look thru recursively
+    //base case is if its nullprt return 1
+    if(t==nullptr){
+        return 0; //base case
+    }
+    int left_tree = compute_height(t->left);
+    int right_tree = compute_height(t->right); 
+    if (left_tree>right_tree){
+        return left_tree+1;
+    }
+    return right_tree+1;
+}
 bool BSTree::is_empty()const {
     return count == 0;
 }
@@ -86,7 +98,7 @@ Node * BSTree::left_most(Node * t){
     return curr_node;
 }
 Node * BSTree::delete_node(Node * t, string key){
-       if(t==nullptr){
+    if(t==nullptr){
         return nullptr;}
     if(key>t->key){
         t->right = delete_node(t->right,key);//calll on right if its greater
@@ -111,20 +123,10 @@ Node * BSTree::delete_node(Node * t, string key){
             delete t;
             return tmp;
         }
+    
+}   
     return t;
 }
 
-int BSTree::compute_height(Node * t){
-    //look thru recursively
-    //base case is if its nullprt return 1
-    if(t==nullptr){
-        return 0; //base case
-    }
-    int left_tree = compute_height(t->left);
-    int right_tree = compute_height(t->right); 
-    if (left_tree>right_tree){
-        return left_tree+1;
-    }
-    return right_tree+1;
-}
-BSTree::BSTree():BST("BSTree"){}
+
+

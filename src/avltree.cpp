@@ -1,3 +1,4 @@
+#include "avltree.h"
 AVLTree::AVLTree(): BST("AVL Tree"){}
 
 void AVLTree::insert(const string & key){
@@ -19,14 +20,14 @@ bool AVLTree::is_empty() const{
         return count ==0;
     }
 int AVLTree::get_height() const{
-        get_height(root);
+       return get_height(root);
     }
 int AVLTree::get_height(Node * node){
         return node->height;
     }
 int AVLTree::get_balance(Node * node){
         int balance_fact = get_height(node->left) - get_height(node->right);
-        retrun balance_fact;
+        return balance_fact;
     }
 void AVLTree::set_height(Node * node){
         int left_tree_height = get_height(node->left);
@@ -117,9 +118,19 @@ Node * AVLTree::find_node(Node * t, string key){
     }
     return nullptr;
     }
-
-Node * AVLTree::delete_node(Node * t, string key);//REMOVE
-`//recursive rebalance
+Node * left_most(Node * t){
+    //loop thru until left isnt nbullptr then retunr that 
+    Node* curr_node = t;
+    for(;curr_node!=nullptr;){
+        if(curr_node->left == nullptr){
+            break;
+        }
+        curr_node = curr_node->left;
+    }
+    return curr_node;
+}
+Node * AVLTree::delete_node(Node * t, string key){//REMOVE
+//recursive rebalance
     if(t==nullptr){
         return nullptr;}
     if(key>t->key){
@@ -137,7 +148,7 @@ Node * AVLTree::delete_node(Node * t, string key);//REMOVE
         }else if(t->left==nullptr) {
             Node* tmp = left_most(t->right);
             t->key = tmp->key;
-            t->right = delete_node(t->right,tmp->key)
+            t->right = delete_node(t->right,tmp->key);
 
         }
         else if(t->right==nullptr){
@@ -149,3 +160,4 @@ Node * AVLTree::delete_node(Node * t, string key);//REMOVE
     t=rebalance(t);
     set_height(t);
     return t;
+}
