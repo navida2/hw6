@@ -23,40 +23,7 @@ struct Node
     {}
 
 };
-
-struct BST
-{
-    Node * root;
-    const string name;
-    int count;
-
-    BST(const string & new_name)
-        : root(nullptr), name(new_name), count(0) { }
-
-    virtual void insert( const string & word) = 0;
-    virtual bool find( const string & word ) const = 0;
-    virtual void remove( const string & word ) = 0;
-
-    virtual bool is_empty() const = 0;
-    virtual int size() const { return count; }
-    virtual int get_height() const = 0;
-
-    static void pre_order_print(ostream & out, Node * t);
-    static void in_order_print(ostream & out, Node * t);
-    static void post_order_print(ostream & out, Node * t);
-
-    void print(ostream & out) const
-    {
-        // pre_order_print(out, root);
-        in_order_print(out, root);
-        // post_order_print(out, root);
-    }
-
-    virtual ~BST(); // must delete any Nodes in the tree pointed to by root
-    BST(const BST & L) = delete;
-    BST& operator =(const BST & L) = delete;
-
-    struct Iterator{
+struct Iterator{
         //TA and ed said to use stack to make it easy
         stack<Node*> srh;
         Iterator(Node* root){
@@ -92,12 +59,46 @@ struct BST
             return !(*this==other);
         }
     };
+   
+struct BST
+{
+    Node * root;
+    const string name;
+    int count;
+
+    BST(const string & new_name)
+        : root(nullptr), name(new_name), count(0) { }
+
+    virtual void insert( const string & word) = 0;
+    virtual bool find( const string & word ) const = 0;
+    virtual void remove( const string & word ) = 0;
+
+    virtual bool is_empty() const = 0;
+    virtual int size() const { return count; }
+    virtual int get_height() const = 0;
+
+    static void pre_order_print(ostream & out, Node * t);
+    static void in_order_print(ostream & out, Node * t);
+    static void post_order_print(ostream & out, Node * t);
+
+    void print(ostream & out) const
+    {
+        // pre_order_print(out, root);
+        in_order_print(out, root);
+        // post_order_print(out, root);
+    }
+
+    virtual ~BST(); // must delete any Nodes in the tree pointed to by root
+    BST(const BST & L) = delete;
+    BST& operator =(const BST & L) = delete;
+    using iterator = Iterator;
     Iterator begin(){
         return Iterator(root);
     }
     Iterator end(){
         return Iterator(nullptr);
     }
+    
     
 };
 
