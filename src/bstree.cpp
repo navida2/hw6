@@ -112,20 +112,20 @@ Node * BSTree::delete_node(Node * t, string key){
             Node* tmp = t->right;
             delete t;
             return tmp;
-        }else if(t->right==nullptr) {
+        }else if(t->left==nullptr) {
+            Node* tmp = left_most(t->right);
+            t->key = tmp->key;
+            t->right = delete_node(t->right,tmp->key);
+
+        }
+        else if(t->right==nullptr){
             Node* tmp = t->left;
             delete t;
             return tmp;
-
         }
-        // work this out using a fraigram
-
-        else{
-            Node* tmp = left_most(t->right);
-            t->key = tmp->key;
-            t->right = delete_node(t->right, tmp->key);
-        }
-    }
+    
+}   
+    return t;
 }
 
 
