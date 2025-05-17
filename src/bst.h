@@ -23,7 +23,7 @@ struct Node
     {}
 
 };
-struct Iterator{
+struct Iterator{//reveiw again for final to udnerstand better
         //TA and ed said to use stack to make it easy
         stack<Node*> srh;
         Iterator() :Iterator(nullptr){}
@@ -58,10 +58,10 @@ struct Iterator{
         }
         bool operator==(const Iterator& other)const{
             if(srh.empty() && other.srh.empty()){
-                return true;
+                return true;//both empty its eqqual
             }
             if(srh.empty() || other.srh.empty()){
-                return false;
+                return false; //if one is empty false wont fail the next return
             }
             return srh.top()==other.srh.top();
         }
